@@ -42,7 +42,6 @@ jobs:
           else
             echo "::warning::submission.json is missing"
           fi
-
       - name: Check required files
         run: bash instructor-evaluation/scripts/check-required-files.sh
 
@@ -66,7 +65,6 @@ jobs:
           JWT_SECRET=ci_only_secret_change_for_real_deployment
           PORT=3000
           EOF
-
       - name: Validate Docker Compose configuration
         run: docker compose config --quiet
 
@@ -91,7 +89,6 @@ jobs:
           docker compose ps
           docker compose logs --no-color
           exit 1
-
       - name: Check frontend response
         run: |
           for attempt in $(seq 1 20); do
@@ -103,7 +100,6 @@ jobs:
           done
           docker compose logs frontend
           exit 1
-
       - name: Install test dependencies
         working-directory: instructor-evaluation/tests
         run: npm install
@@ -124,7 +120,6 @@ jobs:
           mkdir -p evaluation-output
           docker compose ps > evaluation-output/containers.txt || true
           docker compose logs --no-color > evaluation-output/container-logs.txt || true
-
       - name: Generate evaluation summary
         if: always()
         run: |
@@ -137,7 +132,6 @@ jobs:
             echo ""
             echo "Review the workflow jobs and uploaded artifacts for detailed results."
           } >> "$GITHUB_STEP_SUMMARY"
-
       - name: Upload evaluation artifacts
         if: always()
         uses: actions/upload-artifact@v4
